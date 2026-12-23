@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>¿Qué conviene?</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f1;color:#153e36;font:16px system-ui;margin:0}main{max-width:976px;margin:auto;padding:5vh 20px}header,.line,.box,button{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:26px;justify-content:flex-start;gap:13px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.6px}button,select{cursor:pointer;color:#126854;background:#eef6ef;font:600 14px system-ui;border:0;padding:10px;border-radius:10px}button:hover,select:hover{background:#d8efe2}header button{margin-left:auto;background:white;border:1px solid #dae5de}article,.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:white;border:1px solid #dfe6df;border-radius:24px;padding:26px;min-width:0}small,p,label{font-size:14px;color:#556e65;line-height:1.5}label{display:block;font-weight:550;min-width:0;margin-top:16px}.box{background:#f9faf8;border:1px solid #d4ded7;border-radius:12px;padding:0 12px;margin-top:6px;font-weight:500}.box:focus-within{outline:2px solid #129778}input{width:100%;min-width:0;font:650 18px system-ui;color:#113d32;background:none;border:0;outline:none;height:48px}.price input{font-size:24px;height:56px}.pair{gap:14px}hr{border:none;border-top:1px solid #e1e7e2;margin:24px 0 18px}p{margin-top:6px}#result{background:#103f38;color:white;position:relative;overflow:hidden;border:none}#result p,#result small{color:#cee3d9}#result h2{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-1px;margin:14px 0 8px}#gain{color:#c6fa86;font-size:19px;font-weight:650}.tag{font-size:11px;letter-spacing:2px;font-weight:700;color:#c6fa86}.chart{margin:28px 0 22px;font-size:15px}.track{background:#356058;border-radius:8px;margin:9px 0 18px;height:9px}.track div{height:100%;border-radius:8px;background:#87afa5;transition:width .25s}.track .win{background:#c6fa86}.ticket{border-top:2px dashed #508077;padding-top:17px;position:relative}.ticket:before,.ticket:after{content:"";width:24px;height:24px;border-radius:50%;position:absolute;left:-38px;top:-13px;background:#f4f6f1}.ticket:after{left:auto;right:-38px}strong{font-size:23px;display:block;margin:4px 0;color:#c6fa86}details{margin:18px 0;background:white;border:1px solid #dfe6df;padding:18px 22px;border-radius:16px}summary{cursor:pointer;font-weight:650}details .line{padding-top:12px}#stamp{display:block;margin-top:14px;font-size:12px}svg{flex:none}#total{margin-top:12px;color:#176c57;font-weight:600}b,strong,h2{overflow-wrap:anywhere}
+@media(max-width:740px){main{padding:18px 12px}article{grid-template-columns:100%;gap:12px}section{padding:18px}header{margin-bottom:16px;gap:7px}header svg{width:34px}header button{font-size:12px;padding:9px}hr{margin:16px 0 12px}.pair{gap:10px}label{margin-top:10px;font-size:13px}.box{padding:0 8px}input,.price input{font-size:17px;height:44px}.ticket:before{left:-30px}.ticket:after{right:-30px}#result h2{margin-top:6px}.chart{margin:18px 0}select{max-width:49%}}
+</style>
+<main><header><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="14" fill="#103f38"/><path d="M11 17H34L27 10M35 29H12L19 36" fill="none" stroke="#c6fa86" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>¿Qué conviene?</h1><button id="clear">Nueva oferta</button></header>
+<article><section><div class="line"><h2>Tu oferta</h2><select id="mode" aria-label="Cómo cotiza el comercio"><option value="usd">Dólar BCV</option><option value="eur">Euro BCV</option><option value="bs">Monto en Bs.</option></select></div>
+<div class="pair price"><label>Efectivo (USD)<span class="box">$<input id="cash" value="80"></span></label><label><span id="caption">Precio a BCV</span><span class="box"><span id="unit">$</span><input id="list" value="100"></span></label></div>
+<p id="total"></p><hr><div class="line"><h2>Tasas de cambio</h2><button id="refresh">↻ Actualizar</button></div><p>El paralelo es una referencia. Si te ofrecen otra tasa por tu efectivo, edítala aquí.</p>
+<div class="pair"><label>Dólar paralelo<span class="box">Bs.<input id="street" placeholder="—"></span></label><label>Dólar BCV<span class="box">Bs.<input id="usd" placeholder="—"></span></label></div>
+<div class="pair"><label>Euro BCV<span class="box">Bs.<input id="eur" placeholder="—"></span></label><label>USDT Binance<span class="box">Bs.<input id="usdt" placeholder="—"></span></label></div>
+<small id="stamp">Consultando tasas…</small><button id="auto" style="display:none;margin-top:8px">Volver a tasas automáticas</button></section>
+<section id="result" aria-live="polite"></section></article>
+<details open><summary>¿Cuánto necesito para pagar en bolívares?</summary><div id="equiv"></div><p>Los equivalentes usan la tasa de cada moneda. La recomendación usa el dólar paralelo o tu tasa manual. Fuentes automáticas: Tu Repo (BCV y Binance P2P) y DolarApi (paralelo).</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),rates=['street','usd','eur','usdt'],fmt=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}),bs=n=>'Bs. '+fmt(n);
+function num(id){
+let s=$(id).value.replace(/\s/g,'');
+if(/^\d{1,3}(\.\d{3})+,\d+$/.test(s))s=s.replaceAll('.','');
+if(/^\d{1,3}(,\d{3})+\.\d+$/.test(s))s=s.replaceAll(',','');
+s=s.replace(',','.');
+return /^\d*\.?\d+$/.test(s)&& +s>=.0001&& +s<=1e12?+s:NaN}
+function render(){
+let m=$('mode').value,c=num('cash'),r=num('street'),t=Math.round(num('list')*(m==='bs'?1:num(m))*100)/100,a=Math.round(c*r*100)/100;
+$('caption').textContent=m==='bs'?'Total en Bs.':m==='eur'?'Precio en euros':'Precio a BCV';
+$('unit').textContent={bs:'Bs.',eur:'€',usd:'$'}[m];
+$('total').textContent=t?'Pagas '+bs(t)+' por transferencia':'Completa el precio y la tasa correspondiente.';
+$('equiv').innerHTML=[['Dólares en la calle','street','USD'],['Euros a BCV','eur','EUR'],['USDT Binance','usdt','USDT']].map(([l,id,u])=>'<div class="line"><span>'+l+'</span><b>'+(t&&num(id)?fmt(t/num(id))+' '+u:'—')+'</b></div>').join('');
+let out=$('result');
+if(!a||!t){out.innerHTML='<h2>Completa la oferta</h2><p>Ingresa ambos precios, el dólar de la calle y la tasa que usa el comercio. Usa valores positivos y escribe los decimales con coma, por ejemplo 1115,69.</p>';return}
+let d=Math.round((t-a)*100)/100,max=Math.max(a,t),bar=(l,v)=>'<div class="line"><span>'+l+'</span><b>'+bs(v)+'</b></div><div class="track"><div class="'+(v<=Math.min(a,t)?'win':'')+'" style="width:'+v/max*100+'%"></div></div>';
+out.innerHTML='<div class="tag">TU MEJOR OPCIÓN</div><h2>'+(d>0?'Paga en efectivo':d<0?'Paga en bolívares':'Ambas cuestan igual')+'</h2><div id="gain">'+(d?'Ahorras '+bs(Math.abs(d))+' · '+fmt(Math.abs(d)/max*100)+' %':'Sin diferencia de precio')+'</div><p>'+ (d?'Equivale a US$ '+fmt(Math.abs(d)/r)+' a la tasa de la calle.':'Elige la forma de pago que prefieras.')+'</p><div class="chart">'+bar('Efectivo en Bs.',a)+bar('Pago en Bs.',t)+'</div><div class="ticket"><small>Tasa de equilibrio</small><strong>'+bs(t/c)+' por dólar</strong><p>Si te pagan más por cada dólar, conviene pagar en bolívares. Si te pagan menos, conviene el efectivo.</p></div>'
+}
+const manual=new Set(),zone='America/Caracas',day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date());
+let cache={},busy=false,failed=false;
+try{cache=JSON.parse(localStorage.getItem('tasas-ve2'))||{}}catch{}
+function put(k,v,stamp){
+if(Number.isFinite(+v)&&+v>0&&+v<1e9&&stamp)cache[k]={v:+(+v).toFixed(4),stamp}
+}
+function show(){
+ for(let k of rates){
+ let item=cache[k],field=$(k);
+ if(!manual.has(k))field.value=item?String(item.v).replace('.',','):'';
+ let desc=manual.has(k)?'Manual':item?.stamp||'Sin datos';
+ $('note'+k).textContent=desc;
+ }
+ $('auto').style.display=manual.size?'flex':'none';
+ $('refresh').disabled=busy;
+ $('stamp').textContent=busy?'Consultando tasas…':failed?'Faltan actualizaciones. Revisa las fechas o escribe tus tasas.':'Actualización cada 5 min · Hora de Venezuela';
+ render()
+}
+async function get(url){
+ let ctl=new AbortController(),id=setTimeout(()=>ctl.abort(),9000);
+ try{let res=await fetch(url,{signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error();return await res.json()}finally{clearTimeout(id)}
+}
+function time(t){
+let d=new Date(t);if(!Number.isFinite(+d))return '';
+return (Date.now()-d>3*3600000?'Revisar · ':'')+d.toLocaleString('es-VE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:zone})
+}
+async function refresh(){
+ if(busy)return;
+ busy=true;show();
+ let old={...cache};
+ await Promise.allSettled([
+ get('https://turepo.com/api/tasas').then(data=>{
+ let today=day(),date=data.bcv_fecha_valor;
+ let row=date&&date<=today?{...data,fecha:date}:(data.historial||[]).filter(a=>a.fecha<=today&&a.bcv&&a.euro).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
+ if(row){let label='BCV · '+row.fecha.split('-').reverse().join('/');put('usd',row.bcv,label);put('eur',row.euro,label)}
+ put('usdt',data.binance,time(data.binance_ts));show()
+ }),
+ get('https://ve.dolarapi.com/v1/dolares/paralelo').then(data=>{put('street',data.promedio,time(data.fechaActualizacion));show()})
+ ]);
+ failed=rates.some(k=>!manual.has(k)&&cache[k]===old[k]);busy=false;
+ try{localStorage.setItem('tasas-ve2',JSON.stringify(cache))}catch{}
+ show()
+}
+for(let k of rates){
+ let note=document.createElement('small');note.id='note'+k;note.style.cssText='display:block;font-size:11px;margin-top:4px';$(k).parentElement.after(note)
+}
+document.querySelectorAll('input').forEach(i=>{i.inputMode='decimal';i.onfocus=()=>i.select();i.oninput=()=>{if(rates.includes(i.id)){manual.add(i.id);show()}else render()}});
+$('refresh').onclick=refresh;
+$('auto').onclick=()=>{manual.clear();show();refresh()};
+setInterval(()=>{if(!document.hidden)refresh()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+refresh();
+$('mode').onchange=()=>{$('list').value='';render();$('list').focus()};
+$('clear').onclick=()=>{$('cash').value=$('list').value='';render();$('cash').focus()};render()
+</script></html>
