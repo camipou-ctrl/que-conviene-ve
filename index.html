@@ -10,7 +10,7 @@ header{margin-bottom:0}.intro{margin:6px 0 22px 59px;font-size:16px}@media(max-w
 footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
 footer a{font-size:14px;color:#126854;font-weight:650;text-underline-offset:4px}
 html.dark{color-scheme:dark}.dark body{background:#0e1e1b;color:#eefaf4}.dark section,.dark details,.dark #tip{background:#192f2a;border-color:#34504a}.dark p,.dark small,.dark label,.dark .box{color:#c2d7d0}.dark .box{background:#10241f;border-color:#47635c}.dark input{color:#fff}.dark button,.dark select,.dark #install,.dark .answer{color:#cdf6b7;background:#254b40;border-color:#406556}.dark .ticket strong,.dark #converted,.dark footer a,.dark #converter summary{color:#bced9d}.dark #result{background:#124539}.dark .track{background:#28423d}.dark .track .win{background:#c6fa86}
-</style><script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('sacaTema')==='dark')}catch{}</script>
+#cashea input{min-width:0}#cd{font:inherit;height:48px;padding:0}#cashea table{width:100%;font-size:14px;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}#cashea :is(td,th){padding:9px 2px;text-align:right;border-bottom:1px solid #879d923d}#cashea :is(td,th):first-child{text-align:left}#cPlan{overflow-x:auto}#cPlan tr:first-child{font-weight:700}#cInfo,#cRate{font-size:13px;margin-top:10px}@media(max-width:420px){#cashea table{font-size:12px}#cashea .box{padding:0 4px}#cashea .pair{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#cd{font-size:12px}}</style><script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('sacaTema')==='dark')}catch{}</script>
 <main><header><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="14" fill="#103f38"/><path d="M11 17H34L27 10M35 29H12L19 36" fill="none" stroke="#c6fa86" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Saca la Cuenta</h1><button id="clear">Nueva oferta</button></header><p class="intro">¿Efectivo o bolívares? Descubre cuánto te ahorras.</p>
 <button id="install" hidden>↓ Instalar app</button><div id="tip" hidden><p id="help"></p><button id="closeTip">Entendido</button></div><article><section><div class="line"><h2>Tu oferta</h2><select id="mode" aria-label="Cómo cotiza el comercio"><option value="usd">Dólar BCV</option><option value="eur">Euro BCV</option><option value="bs">Monto en Bs.</option></select></div>
 <div class="pair price"><label>Efectivo (USD)<span class="box">$<input id="cash" value="80"></span></label><label><span id="caption">Precio a BCV</span><span class="box"><span id="unit">$</span><input id="list" value="100"></span></label></div>
@@ -28,10 +28,14 @@ html.dark{color-scheme:dark}.dark body{background:#0e1e1b;color:#eefaf4}.dark se
 <div class="pair"><label>Precio en USD<span class="box">$<input id="cost" placeholder="17,50"></span></label><label>Entregaste en USD<span class="box">$<input id="paid" placeholder="20"></span></label></div>
 <div class="pair"><label>Vuelto en USD<span class="box">$<input id="returned" placeholder="0"></span></label><label>Tasa del vuelto<select id="changeRate"><option value="usd">Dólar BCV</option><option value="street">Tu tasa</option></select></label></div>
 <output class="answer" id="due" aria-live="polite"></output><p id="changeNote"></p></details>
-<details id="discount"><summary>Calculadora de descuentos</summary>
-<div class="pair"><label>Precio original<span class="box"><input id="price" placeholder="100"></span></label><label>Descuento<span class="box"><input id="pct" placeholder="20">%</span></label></div>
-<label>Moneda<select id="money"><option>USD</option><option>Bs.</option><option>EUR</option></select></label>
-<output class="answer" id="finalPrice" aria-live="polite"></output></details>
+<details id="cashea"><summary>Simulador de Cashea</summary>
+<p>Usa el precio total y el plan que te ofrece Cashea.</p>
+<div class="pair"><label>Precio en USD<span class="box">$<input id="cp" placeholder="100"></span></label><label>Cuotas<select id="cn"><option value="3">3 · Principal</option><option value="1">1 · Cotidiana</option><option>6</option><option>9</option><option>12</option></select></label></div>
+<label>Inicial según tu nivel<select id="cl"><option value="60">Nivel 1 · 60 %</option><option value="50">Nivel 2 · 50 %</option><option value="40" selected>Niveles 3 a 6 · 40 %</option><option value="custom">Otro porcentaje</option><option value="amount">Monto exacto en USD</option></select></label>
+<div class="pair"><label><span id="ciLabel">Inicial (%)</span><span class="box"><input id="ci" value="40"></span></label><label>Fecha de compra<span class="box"><input type="date" id="cd"></span></label></div>
+<p id="cInfo"></p><output class="answer" id="cResult" aria-live="polite"></output>
+<div id="cPlan" hidden><p id="cBalance"></p><table><thead><tr><th>Pago</th><th>Fecha</th><th>USD</th><th>Bs. aprox.</th></tr></thead><tbody id="cRows"></tbody></table><p id="cRate"></p></div>
+<p>Estimación independiente. Confirma la inicial y los vencimientos en Cashea según tu disponible y las condiciones del comercio.</p></details>
 <details id="guide"><summary>¿Cómo comparo una oferta?</summary>
 <p>Imagina que te ofrecen dos precios por el mismo producto, US$ 80 en efectivo o el equivalente de US$ 100 en bolívares a la tasa del Banco Central de Venezuela (BCV).</p>
 <ol><li><b>Escribe los dos precios.</b> Elige «Dólar BCV», coloca 80 en «Efectivo» y 100 en «Precio a BCV». Si ya te dijeron el total en bolívares, elige «Monto en Bs.» y coloca ese total en el segundo campo.</li>
@@ -79,11 +83,40 @@ function extras(){
  due.textContent='Te deben '+bs(Math.round(left*rate*100)/100);
  $('changeNote').textContent='De US$ '+fmt(delta/100)+' de vuelto, quedan US$ '+fmt(left)+' a Bs. '+rateText(rate)+' por dólar.';
  }
- const price=cents('price'),pct=opt('pct'),cash=n=>$('money').value+' '+fmt(n/100);
- const final=Math.round(price*(100-pct)/100);
- $('finalPrice').textContent=!price?'Ingresa el precio original.':!(pct>=0&&pct<=100)?'Escribe un descuento entre 0 y 100 %.':'Pagas '+cash(final)+' · Ahorras '+cash(price-final);
+ simulate();
 }
-for(const id of ['money','changeRate'])$(id).onchange=extras;
+function simulate(){
+ const total=Math.round(num('cp')*100),n=Number($('cn').value),v=num('ci'),exact=$('cl').value==='amount';
+ const initial=exact?Math.round(v*100):Math.round(total*v/100),balance=total-initial;
+ const date=$('cd').valueAsDate,rate=num('usd'),result=$('cResult');
+ $('cPlan').hidden=true;
+ $('cInfo').textContent=n>3?'Más Cuotas · Solo para productos elegibles. Confirma que te aparezca este plan en Cashea.':'Puedes ajustar la inicial si el comercio te ofrece otro porcentaje.';
+ if(!total){result.textContent='Ingresa el precio para calcular la inicial y las cuotas.';return}
+ if(!(initial>0&&balance>=n)){result.textContent='Revisa la inicial. Debe quedar al menos un céntimo por cuota.';return}
+ if(!date){result.textContent='Elige la fecha de compra.';return}
+ const base=Math.floor(balance/n),rem=balance%n;
+ const cash=c=>'US$ '+fmt(c/100);
+ result.textContent='Inicial de '+cash(initial)+' + '+n+(n===1?' cuota de ':' cuotas de ')+(rem?'aprox. ':'')+cash(Math.round(balance/n));
+ $('cBalance').textContent='Saldo pendiente de '+cash(balance)+' · '+(n===1?'Vence en 14 días.':'Pagos cada 14 días.');
+ const rows=[];
+ for(let i=0;i<=n;i++){
+ const amount=i===0?initial:base+(i<=rem?1:0);
+ const when=new Date(date.getTime()+i*14*86400000).toISOString().slice(0,10).split('-').reverse().join('/');
+ rows.push('<tr><td>'+(i||'Inicial')+'</td><td>'+when+'</td><td>'+fmt(amount/100)+'</td><td>'+(rate?fmt(Math.round(amount*rate)/100):'—')+'</td></tr>')
+ }
+ $('cRows').innerHTML=rows.join('');
+ $('cRate').textContent=rate?'Estimado con '+(manual.has('usd')?'la tasa manual':'el dólar BCV')+' de Bs. '+rateText(rate)+'. El monto en bolívares puede cambiar en cada pago.':'Completa la tasa del dólar BCV para ver los bolívares.';
+ $('cPlan').hidden=false
+}
+$('changeRate').onchange=extras;
+$('cn').onchange=simulate;
+$('cl').onchange=()=>{
+ const mode=$('cl').value;
+ $('ciLabel').textContent=mode==='amount'?'Inicial (USD)':'Inicial (%)';
+ $('ci').value=['custom','amount'].includes(mode)?'':mode;
+ if(!$('ci').value)$('ci').focus();
+ simulate()
+};
 $('share').href='https://wa.me/?text='+encodeURIComponent('¿Efectivo o bolívares? Compara tu oferta con Saca la Cuenta https://sacalacuenta-2zu.pages.dev/');
 function syncTheme(){
  const dark=document.documentElement.classList.contains('dark');
@@ -172,7 +205,8 @@ async function refresh(){
 for(let k of rates){
  let note=document.createElement('small');note.id='note'+k;note.style.cssText='display:block;font-size:11px;margin-top:4px';$(k).parentElement.after(note)
 }
-document.querySelectorAll('input').forEach(i=>{i.inputMode='decimal';i.onfocus=()=>i.select();i.oninput=()=>{if(i.id==='amount')return convert();if(i.closest('.tools'))return extras();if(rates.includes(i.id)){manual.add(i.id);if(i.id==='street')rememberRate();show()}else render()}});
+document.querySelectorAll('input').forEach(i=>{if(i.type!=='date'){i.inputMode='decimal';i.onfocus=()=>i.select()}i.oninput=()=>{if(i.id==='ci'&&$('cl').value!=='amount')$('cl').value='custom';if(i.id==='amount')return convert();if(i.closest('.tools'))return extras();if(rates.includes(i.id)){manual.add(i.id);if(i.id==='street')rememberRate();show()}else render()}});
+$('cd').value=day();
 $('refresh').onclick=refresh;
 $('auto').onclick=()=>{manual.clear();rememberRate();show();refresh()};
 setInterval(()=>{if(!document.hidden)refresh()},300000);
