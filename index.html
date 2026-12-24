@@ -2,7 +2,15 @@
 <style>
 *{box-sizing:border-box}body{background:#f4f6f1;color:#153e36;font:16px system-ui;margin:0}main{max-width:976px;margin:auto;padding:5vh 20px}header,.line,.box,button{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:26px;justify-content:flex-start;gap:13px}h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-1.4px}h2{font-size:19px;letter-spacing:-.6px}button,select{cursor:pointer;color:#126854;background:#eef6ef;font:600 14px system-ui;border:0;padding:10px;border-radius:10px}button:hover,select:hover{background:#d8efe2}header button{margin-left:auto;background:white;border:1px solid #dae5de}article,.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}section{background:white;border:1px solid #dfe6df;border-radius:24px;padding:26px;min-width:0}small,p,label{font-size:14px;color:#556e65;line-height:1.5}label{display:block;font-weight:550;min-width:0;margin-top:16px}.box{background:#f9faf8;border:1px solid #d4ded7;border-radius:12px;padding:0 12px;margin-top:6px;font-weight:500}.box:focus-within{outline:2px solid #129778}input{width:100%;min-width:0;font:650 18px system-ui;color:#113d32;background:none;border:0;outline:none;height:48px}.price input{font-size:24px;height:56px}.pair{gap:14px}hr{border:none;border-top:1px solid #e1e7e2;margin:24px 0 18px}p{margin-top:6px}#result{background:#103f38;color:white;position:relative;overflow:hidden;border:none}#result p,#result small{color:#cee3d9}#result h2{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-1px;margin:14px 0 8px}#gain{color:#c6fa86;font-size:19px;font-weight:650}.tag{font-size:11px;letter-spacing:2px;font-weight:700;color:#c6fa86}.chart{margin:28px 0 22px;font-size:15px}.track{background:#356058;border-radius:8px;margin:9px 0 18px;height:9px}.track div{height:100%;border-radius:8px;background:#87afa5;transition:width .25s}.track .win{background:#c6fa86}.ticket{border-top:2px dashed #508077;padding-top:17px;position:relative}.ticket:before,.ticket:after{content:"";width:24px;height:24px;border-radius:50%;position:absolute;left:-38px;top:-13px;background:#f4f6f1}.ticket:after{left:auto;right:-38px}strong{font-size:23px;display:block;margin:4px 0;color:#c6fa86}details{margin:18px 0;background:white;border:1px solid #dfe6df;padding:18px 22px;border-radius:16px}summary{cursor:pointer;font-weight:650}details .line{padding-top:12px}#stamp{display:block;margin-top:14px;font-size:12px}svg{flex:none}#total{margin-top:12px;color:#176c57;font-weight:600}b,strong,h2{overflow-wrap:anywhere}
 @media(max-width:740px){main{padding:18px 12px}article{grid-template-columns:100%;gap:12px}section{padding:18px}header{margin-bottom:16px;gap:7px}header svg{width:34px}header button{font-size:12px;padding:9px}hr{margin:16px 0 12px}.pair{gap:10px}label{margin-top:10px;font-size:13px}.box{padding:0 8px}input,.price input{font-size:17px;height:44px}.ticket:before{left:-30px}.ticket:after{right:-30px}#result h2{margin-top:6px}.chart{margin:18px 0}select{max-width:49%}}
-header{margin-bottom:0}.intro{margin:6px 0 22px 59px;font-size:16px}@media(max-width:740px){.intro{margin:4px 0 16px;font-size:14px}h1{font-size:clamp(19px,6vw,26px);letter-spacing:-.9px}header button{flex-shrink:0}}@media(max-width:355px){header svg{display:none}}main{max-width:790px;padding-top:24px}article{grid-template-columns:100%;gap:14px}#result h2{margin:0 0 8px}#rates .pair{grid-template-columns:1fr 1fr}#breakdown{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}#breakdown[hidden]{display:none}.ticket{border:0;border-left:1px dashed #afc8bb;padding:0 0 0 22px}.ticket:before,.ticket:after{display:none}.ticket strong,#converted{color:#126854}.chart{margin:0}.track{background:#e8efea}.track div{background:#9baea6}.track .win{background:#158166}.track:last-child{margin-bottom:0}#currency{width:100%;max-width:100%;display:block;height:50px;margin-top:6px}#converted{font-size:22px;font-weight:700;overflow-wrap:anywhere}#swap{flex-shrink:0}details{margin:14px 0}#converter summary{color:#126854}#gain{font-size:clamp(16px,3vw,19px)}@media(max-width:600px){#breakdown{grid-template-columns:100%}.ticket{border:0;border-top:1px dashed #afc8bb;padding:16px 0 0}#currency{height:46px;font-size:13px;padding:5px}details{padding:16px}main{padding-top:12px}.intro{margin-bottom:12px}#result h2{font-size:24px}}.basis{border-top:1px solid #ffffff36;padding-top:9px;margin-top:12px;font-size:13px}#example{font-size:13px;margin-top:10px;text-align:left}#example[hidden]{display:none}#install{padding:5px 9px;font-size:13px;margin:0 0 12px auto;color:#135444;background:#e0edde}#install[hidden],#tip[hidden],#warning[hidden]{display:none}#tip,#warning{padding:12px 15px;border-radius:12px;margin:0 0 12px;background:#fff;color:#153e36}#warning{background:#ffefce;color:#723b05}#tip button{margin:8px 0 0 auto}.intro{margin-bottom:10px}@media(display-mode:standalone){#install,#tip{display:none}.intro{margin-bottom:18px}}</style>
+header{margin-bottom:0}.intro{margin:6px 0 22px 59px;font-size:16px}@media(max-width:740px){.intro{margin:4px 0 16px;font-size:14px}h1{font-size:clamp(19px,6vw,26px);letter-spacing:-.9px}header button{flex-shrink:0}}@media(max-width:355px){header svg{display:none}}main{max-width:790px;padding-top:24px}article{grid-template-columns:100%;gap:14px}#result h2{margin:0 0 8px}#rates .pair{grid-template-columns:1fr 1fr}#breakdown{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}#breakdown[hidden]{display:none}.ticket{border:0;border-left:1px dashed #afc8bb;padding:0 0 0 22px}.ticket:before,.ticket:after{display:none}.ticket strong,#converted{color:#126854}.chart{margin:0}.track{background:#e8efea}.track div{background:#9baea6}.track .win{background:#158166}.track:last-child{margin-bottom:0}#currency{width:100%;max-width:100%;display:block;height:50px;margin-top:6px}#converted{font-size:22px;font-weight:700;overflow-wrap:anywhere}#swap{flex-shrink:0}details{margin:14px 0}#converter summary{color:#126854}#gain{font-size:clamp(16px,3vw,19px)}@media(max-width:600px){#breakdown{grid-template-columns:100%}.ticket{border:0;border-top:1px dashed #afc8bb;padding:16px 0 0}#currency{height:46px;font-size:13px;padding:5px}details{padding:16px}main{padding-top:12px}.intro{margin-bottom:12px}#result h2{font-size:24px}}.basis{border-top:1px solid #ffffff36;padding-top:9px;margin-top:12px;font-size:13px}#example{font-size:13px;margin-top:10px;text-align:left}#example[hidden]{display:none}#install{padding:5px 9px;font-size:13px;margin:0 0 12px auto;color:#135444;background:#e0edde}#install[hidden],#tip[hidden],#warning[hidden]{display:none}#tip,#warning{padding:12px 15px;border-radius:12px;margin:0 0 12px;background:#fff;color:#153e36}#warning{background:#ffefce;color:#723b05}#tip button{margin:8px 0 0 auto}.intro{margin-bottom:10px}@media(display-mode:standalone){#install,#tip{display:none}.intro{margin-bottom:18px}}
+.tools{margin-top:26px}.tools h2{font-size:17px}.tools details{margin:10px 0}
+.tools select{max-width:100%;width:100%;margin-top:6px;min-height:46px}
+.answer{display:block;padding:14px;margin:16px 0 6px;background:#e8f5e8;color:#105641;border-radius:12px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.tools li{margin:10px 0;font-size:15px;line-height:1.5}.tools ol{padding-left:22px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+footer a{font-size:14px;color:#126854;font-weight:650;text-underline-offset:4px}
+html.dark{color-scheme:dark}.dark body{background:#0e1e1b;color:#eefaf4}.dark section,.dark details,.dark #tip{background:#192f2a;border-color:#34504a}.dark p,.dark small,.dark label,.dark .box{color:#c2d7d0}.dark .box{background:#10241f;border-color:#47635c}.dark input{color:#fff}.dark button,.dark select,.dark #install,.dark .answer{color:#cdf6b7;background:#254b40;border-color:#406556}.dark .ticket strong,.dark #converted,.dark footer a,.dark #converter summary{color:#bced9d}.dark #result{background:#124539}.dark .track{background:#28423d}.dark .track .win{background:#c6fa86}
+</style><script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('sacaTema')==='dark')}catch{}</script>
 <main><header><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="14" fill="#103f38"/><path d="M11 17H34L27 10M35 29H12L19 36" fill="none" stroke="#c6fa86" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Saca la Cuenta</h1><button id="clear">Nueva oferta</button></header><p class="intro">¿Efectivo o bolívares? Descubre cuánto te ahorras.</p>
 <button id="install" hidden>↓ Instalar app</button><div id="tip" hidden><p id="help"></p><button id="closeTip">Entendido</button></div><article><section><div class="line"><h2>Tu oferta</h2><select id="mode" aria-label="Cómo cotiza el comercio"><option value="usd">Dólar BCV</option><option value="eur">Euro BCV</option><option value="bs">Monto en Bs.</option></select></div>
 <div class="pair price"><label>Efectivo (USD)<span class="box">$<input id="cash" value="80"></span></label><label><span id="caption">Precio a BCV</span><span class="box"><span id="unit">$</span><input id="list" value="100"></span></label></div>
@@ -12,9 +20,27 @@ header{margin-bottom:0}.intro{margin:6px 0 22px 59px;font-size:16px}@media(max-w
 <button id="example" hidden>Usar ejemplo automático</button><small id="stamp">Consultando tasas…</small><button id="auto" style="display:none;margin-top:8px">Volver a tasas automáticas</button></section>
 <section id="breakdown" hidden></section></article>
 <details open><summary>¿Cuánto necesito para pagar en bolívares?</summary><div id="equiv"></div><p>Los equivalentes usan la tasa de cada moneda. La comparación usa el valor de «Tu tasa». El ejemplo automático proviene de DolarApi (mercado paralelo). Tu Repo proporciona las tasas del BCV y de Binance P2P.</p></details>
-<details id="converter"><summary>Convertidor de monedas ↔ Bs.</summary>
+<div class="tools"><h2>Más herramientas</h2><details id="converter"><summary>Convertidor de monedas ↔ Bs.</summary>
 <div class="pair"><label>Tasa<select id="currency"><option value="usd">Dólar BCV</option><option value="street">Tu tasa</option><option value="eur">Euro BCV</option><option value="usdt">USDT Binance</option></select></label><label><span id="amountLabel">Monto en USD</span><span class="box"><input id="amount" placeholder="0,00"></span></label></div>
 <div class="line"><output id="converted" aria-live="polite"></output><button id="swap">⇄ Invertir</button></div><p id="usedRate"></p></details>
+<details id="change"><summary>Vuelto mixto · dólares y bolívares</summary>
+<p>Si pagas en dólares, calcula cuánto deben devolverte en bolívares después de recibir parte del vuelto en efectivo.</p>
+<div class="pair"><label>Precio en USD<span class="box">$<input id="cost" placeholder="17,50"></span></label><label>Entregaste en USD<span class="box">$<input id="paid" placeholder="20"></span></label></div>
+<div class="pair"><label>Vuelto en USD<span class="box">$<input id="returned" placeholder="0"></span></label><label>Tasa del vuelto<select id="changeRate"><option value="usd">Dólar BCV</option><option value="street">Tu tasa</option></select></label></div>
+<output class="answer" id="due" aria-live="polite"></output><p id="changeNote"></p></details>
+<details id="discount"><summary>Calculadora de descuentos</summary>
+<div class="pair"><label>Precio original<span class="box"><input id="price" placeholder="100"></span></label><label>Descuento<span class="box"><input id="pct" placeholder="20">%</span></label></div>
+<label>Moneda<select id="money"><option>USD</option><option>Bs.</option><option>EUR</option></select></label>
+<output class="answer" id="finalPrice" aria-live="polite"></output></details>
+<details id="guide"><summary>¿Cómo comparo una oferta?</summary>
+<p>Imagina que te ofrecen dos precios por el mismo producto, US$ 80 en efectivo o el equivalente de US$ 100 en bolívares a la tasa del Banco Central de Venezuela (BCV).</p>
+<ol><li><b>Escribe los dos precios.</b> Elige «Dólar BCV», coloca 80 en «Efectivo» y 100 en «Precio a BCV». Si ya te dijeron el total en bolívares, elige «Monto en Bs.» y coloca ese total en el segundo campo.</li>
+<li><b>Revisa «Tu tasa».</b> Es lo que recibirías en bolívares por cada dólar en efectivo, después de comisiones. Puedes sustituir el ejemplo automático por el monto que te ofrecen.</li>
+<li><b>Lee el ahorro debajo de los precios.</b> La app compara ambos pagos en bolívares y te muestra la diferencia también en dólares usando «Tu tasa».</li></ol>
+<p><b>Ejemplo con tasas ficticias</b></p>
+<p>Si el BCV está en Bs. 1.000 y te dan Bs. 1.100 por dólar, tus US$ 80 equivalen a Bs. 88.000. La transferencia cuesta Bs. 100.000. En efectivo te ahorras Bs. 12.000, unos US$ 10,91.</p>
+<p>El descuento anunciado es del 20 %, pero el ahorro real en este ejemplo es del 12 % porque los precios usan tasas distintas. Si te dan Bs. 1.250 por dólar, ambas opciones cuestan igual.</p></details>
+</div><footer><a id="share" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp ↗</a><button id="theme">☾ Modo oscuro</button></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),rates=['street','usd','eur','usdt'],fmt=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}),bs=n=>'Bs. '+fmt(n);
@@ -37,7 +63,37 @@ $('swap').onclick=()=>{
  if(v&&rate)$('amount').value=String(+(reverse?v/rate:v*rate).toFixed(6)).replace('.',',');
  reverse=!reverse;convert()
 };
+function extras(){
+ const cents=id=>Math.round(num(id)*100);
+ const opt=id=>/^0+([.,]0+)?$/.test($(id).value.trim())?0:num(id);
+ const cost=cents('cost'),paid=cents('paid'),back=$('returned').value.trim()?Math.round(opt('returned')*100):0;
+ const k=$('changeRate').value,rate=num(k),due=$('due'),delta=paid-cost;
+ $('changeNote').textContent='';
+ if(!cost||!paid)due.textContent='Ingresa el precio y cuánto entregaste.';
+ else if(delta<0)due.textContent='Te faltan US$ '+fmt(-delta/100)+' para pagar.';
+ else if(!Number.isFinite(back)||back>delta)due.textContent='Revisa el vuelto en dólares. El total es US$ '+fmt(delta/100)+'.';
+ else if(delta===back)due.textContent=delta?'Ya recibiste todo el vuelto.':'Pago exacto. No hay vuelto.';
+ else if(!rate)due.textContent='Completa la tasa del vuelto.';
+ else{
+ const left=(delta-back)/100;
+ due.textContent='Te deben '+bs(Math.round(left*rate*100)/100);
+ $('changeNote').textContent='De US$ '+fmt(delta/100)+' de vuelto, quedan US$ '+fmt(left)+' a Bs. '+rateText(rate)+' por dólar.';
+ }
+ const price=cents('price'),pct=opt('pct'),cash=n=>$('money').value+' '+fmt(n/100);
+ const final=Math.round(price*(100-pct)/100);
+ $('finalPrice').textContent=!price?'Ingresa el precio original.':!(pct>=0&&pct<=100)?'Escribe un descuento entre 0 y 100 %.':'Pagas '+cash(final)+' · Ahorras '+cash(price-final);
+}
+for(const id of ['money','changeRate'])$(id).onchange=extras;
+$('share').href='https://wa.me/?text='+encodeURIComponent('¿Efectivo o bolívares? Compara tu oferta con Saca la Cuenta https://sacalacuenta-2zu.pages.dev/');
+function syncTheme(){
+ const dark=document.documentElement.classList.contains('dark');
+ $('theme').textContent=dark?'☀ Modo claro':'☾ Modo oscuro';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#0e1e1b':'#103f38'
+}
+syncTheme();
+$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');syncTheme();try{localStorage.setItem('sacaTema',document.documentElement.classList.contains('dark')?'dark':'light')}catch{}};
 function render(){
+extras();
 convert();$('breakdown').hidden=true;
 let m=$('mode').value,c=num('cash'),r=num('street'),t=Math.round(num('list')*(m==='bs'?1:num(m))*100)/100,a=Math.round(c*r*100)/100;
 $('caption').textContent=m==='bs'?'Total en Bs.':m==='eur'?'Precio en euros':'Precio a BCV';
@@ -116,7 +172,7 @@ async function refresh(){
 for(let k of rates){
  let note=document.createElement('small');note.id='note'+k;note.style.cssText='display:block;font-size:11px;margin-top:4px';$(k).parentElement.after(note)
 }
-document.querySelectorAll('input').forEach(i=>{i.inputMode='decimal';i.onfocus=()=>i.select();i.oninput=()=>{if(i.id==='amount')return convert();if(rates.includes(i.id)){manual.add(i.id);if(i.id==='street')rememberRate();show()}else render()}});
+document.querySelectorAll('input').forEach(i=>{i.inputMode='decimal';i.onfocus=()=>i.select();i.oninput=()=>{if(i.id==='amount')return convert();if(i.closest('.tools'))return extras();if(rates.includes(i.id)){manual.add(i.id);if(i.id==='street')rememberRate();show()}else render()}});
 $('refresh').onclick=refresh;
 $('auto').onclick=()=>{manual.clear();rememberRate();show();refresh()};
 setInterval(()=>{if(!document.hidden)refresh()},300000);
