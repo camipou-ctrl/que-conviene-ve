@@ -1,5 +1,5 @@
 const root=new URL('./',self.location.href);
-const prefix='sacalacuenta:'+root.pathname+':',version=prefix+'3';
+const prefix='sacalacuenta:'+root.pathname+':',version=prefix+'4';
 const home=new URL('index.html',root).href;
 const assets=['index.html','manifest.webmanifest','saca-192.png','saca-512.png','saca-mask.png','manrope.woff2','saca.svg','privacidad/','terminos/','soporte/'].map(x=>new URL(x,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
