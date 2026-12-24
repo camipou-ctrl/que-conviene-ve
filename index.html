@@ -25,16 +25,16 @@ main{padding-bottom:42px}#result{background:#00443f}#result h2{line-height:1.22}
 .dark #clear{background:transparent;color:#c7eadb;border-color:#749e8f}.dark .ticket{border-color:#45645c}
 @media(max-width:740px){.logo{width:39px;height:39px}header{gap:9px}header h1{font-size:clamp(19px,6vw,27px)}.intro{font-size:13px;margin:8px 0 12px}header button{padding:9px 10px}main{padding-top:16px}section{border-radius:19px}#result h2{font-size:clamp(22px,6.1vw,27px)}.tools details{padding:13px 16px}input{font-size:16px}.price input{font-size:20px}}
 @media(max-width:355px){.logo{width:32px;height:32px}header{gap:6px}header button{font-size:11px;padding:8px}#rates h2{font-size:17px}.tools summary{font-size:14px}.intro{font-size:12px}}
-</style><script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('sacaTema')==='dark')}catch{}</script>
+.notice,.legal,.data{font-size:13px}.legal{display:flex;gap:10px 18px;flex-wrap:wrap;margin:12px 0}.legal a{color:inherit;text-underline-offset:3px}.data{padding:12px 16px}#erase{margin-top:12px}#example:disabled{opacity:.55;cursor:default}</style><script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('sacaTema')==='dark')}catch{}</script>
 <main><header><img class="logo" src="./saca.svg" width="48" height="48" alt=""><h1>Saca la Cuenta</h1><button id="clear">Nueva oferta</button></header><p class="intro">¿Efectivo o bolívares? Descubre cuánto te ahorras.</p>
 <button id="install" hidden>↓ Instalar app</button><div id="tip" hidden><p id="help"></p><button id="closeTip">Entendido</button></div><article><section><div class="line"><h2>Tu oferta</h2><select id="mode" aria-label="Cómo cotiza el comercio"><option value="usd">Dólar BCV</option><option value="eur">Euro BCV</option><option value="bs">Monto en Bs.</option></select></div>
 <div class="pair price"><label>Efectivo (USD)<span class="box">$<input id="cash" value="80"></span></label><label><span id="caption">Precio a BCV</span><span class="box"><span id="unit">$</span><input id="list" value="100"></span></label></div>
-</section><div><p id="warning" role="status" hidden></p><section id="result" aria-live="polite"></section></div><section id="rates"><div class="line"><h2>Tasas de cambio</h2><button id="refresh">↻ Actualizar</button></div><p>En «Tu tasa», escribe cuántos bolívares recibes por 1 USD o usa el ejemplo automático.</p>
-<div class="pair"><label>Tu tasa<span class="box">Bs.<input id="street" placeholder="—"></span></label><label>Dólar BCV<span class="box">Bs.<input id="usd" placeholder="—"></span></label></div>
+</section><div><p id="warning" role="status" hidden></p><section id="result" aria-live="polite"></section></div><section id="rates"><div class="line"><h2>Tasas de cambio</h2><button id="refresh">↻ Actualizar</button></div><p>En «Tu tasa», escribe cuántos bolívares recibes por 1 USD después de comisiones.</p>
+<div class="pair"><label>Tu tasa<span class="box">Bs.<input autocomplete="off" id="street" placeholder="—"></span></label><label>Dólar BCV<span class="box">Bs.<input id="usd" placeholder="—"></span></label></div>
 <div class="pair"><label>Euro BCV<span class="box">Bs.<input id="eur" placeholder="—"></span></label><label>USDT Binance<span class="box">Bs.<input id="usdt" placeholder="—"></span></label></div>
-<button id="example" hidden>Usar ejemplo automático</button><small id="stamp">Consultando tasas…</small><button id="auto" style="display:none;margin-top:8px">Volver a tasas automáticas</button></section>
+<button id="example" hidden>Usar dólar BCV</button><small id="stamp">Consultando tasas…</small><button id="auto" style="display:none;margin-top:8px">Restablecer BCV y USDT</button></section>
 <section id="breakdown" hidden></section></article>
-<details open><summary>¿Cuánto necesito para pagar en bolívares?</summary><div id="equiv"></div><p>Los equivalentes usan la tasa de cada moneda. La comparación usa el valor de «Tu tasa». El ejemplo automático proviene de DolarApi (mercado paralelo). Tu Repo proporciona las tasas del BCV y de Binance P2P.</p></details>
+<details open><summary>¿Cuánto necesito para pagar en bolívares?</summary><div id="equiv"></div><p>Los equivalentes usan la tasa de cada moneda. La comparación usa el valor de «Tu tasa». Tu Repo proporciona las tasas del BCV y un estimado de USDT en Binance P2P. El valor de USDT solo sirve para conversiones.</p></details>
 <div class="tools"><h2>Más herramientas</h2><details id="converter"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>Convertidor de monedas</summary>
 <div class="pair"><label>Tasa<select id="currency"><option value="usd">Dólar BCV</option><option value="street">Tu tasa</option><option value="eur">Euro BCV</option><option value="usdt">USDT Binance</option></select></label><label><span id="amountLabel">Monto en USD</span><span class="box"><input id="amount" placeholder="0,00"></span></label></div>
 <div class="line"><output id="converted" aria-live="polite"></output><button id="swap">Invertir</button></div><p id="usedRate"></p></details>
@@ -54,12 +54,15 @@ main{padding-bottom:42px}#result{background:#00443f}#result h2{line-height:1.22}
 <details id="guide"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>¿Cómo comparo una oferta?</summary>
 <p>Imagina que te ofrecen dos precios por el mismo producto, US$ 80 en efectivo o el equivalente de US$ 100 en bolívares a la tasa del Banco Central de Venezuela (BCV).</p>
 <ol><li><b>Escribe los dos precios.</b> Elige «Dólar BCV», coloca 80 en «Efectivo» y 100 en «Precio a BCV». Si ya te dijeron el total en bolívares, elige «Monto en Bs.» y coloca ese total en el segundo campo.</li>
-<li><b>Revisa «Tu tasa».</b> Es lo que recibirías en bolívares por cada dólar en efectivo, después de comisiones. Puedes sustituir el ejemplo automático por el monto que te ofrecen.</li>
+<li><b>Revisa «Tu tasa».</b> Es lo que recibirías en bolívares por cada dólar en efectivo, después de comisiones. Escribe el monto que te ofrecen. El ejemplo es ficticio y no se aplica automáticamente.</li>
 <li><b>Lee el ahorro debajo de los precios.</b> La app compara ambos pagos en bolívares y te muestra la diferencia también en dólares usando «Tu tasa».</li></ol>
 <p><b>Ejemplo con tasas ficticias</b></p>
 <p>Si el BCV está en Bs. 1.000 y te dan Bs. 1.100 por dólar, tus US$ 80 equivalen a Bs. 88.000. La transferencia cuesta Bs. 100.000. En efectivo te ahorras Bs. 12.000, unos US$ 10,91.</p>
 <p>El descuento anunciado es del 20 %, pero el ahorro real en este ejemplo es del 12 % porque los precios usan tasas distintas. Si te dan Bs. 1.250 por dólar, ambas opciones cuestan igual.</p></details>
 </div><footer><a id="share" target="_blank" rel="noopener noreferrer">Compartir por WhatsApp</a><button id="theme">☾ Modo oscuro</button></footer>
+<p class="notice">Cálculos orientativos. Confirma las tasas, los precios y las cuotas antes de pagar.</p>
+<nav class="legal" aria-label="Información y ayuda"><a href="./privacidad/">Política de privacidad</a><a href="./terminos/">Términos de uso</a><a href="./soporte/">Soporte</a></nav>
+<details class="data"><summary>Datos en este dispositivo</summary><p>Elimina los montos de esta pantalla, las tasas guardadas y tu preferencia de tema. La app seguirá disponible sin conexión. Las tasas se volverán a consultar al actualizar o abrir la app.</p><button id="erase">Borrar datos locales</button><p id="erased" role="status"></p></details>
 </main>
 <script>
 const $=id=>document.getElementById(id),rates=['street','usd','eur','usdt'],fmt=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2}),bs=n=>'Bs. '+fmt(n);
@@ -149,22 +152,23 @@ $('unit').textContent={bs:'Bs.',eur:'€',usd:'$'}[m];
 
 $('equiv').innerHTML=[['USD con tu tasa','street','USD'],['Euros a BCV','eur','EUR'],['USDT Binance','usdt','USDT']].map(([l,id,u])=>'<div class="line"><span>'+l+'</span><b>'+(t&&num(id)?fmt(t/num(id))+' '+u:'—')+'</b></div>').join('');
 let out=$('result');
-if(!a||!t){out.innerHTML=t?'<h2>Por transferencia pagarías '+bs(t)+'</h2><p>Completa el precio en efectivo y «Tu tasa» para comparar.</p>':'<h2>Completa la oferta</h2><p>Ingresa los dos precios y revisa las tasas para calcular tu ahorro.</p>';return}
+if(t&&c&&!r){out.innerHTML='<h2>Por transferencia pagarías '+bs(t)+'</h2><p>Escribe «Tu tasa» debajo para saber cuánto te ahorras.</p>';return}
+if(!a||!t){out.innerHTML=t?'<h2>Por transferencia pagarías '+bs(t)+'</h2><p>Completa el precio en efectivo y escribe «Tu tasa» debajo para comparar.</p>':'<h2>Completa la oferta</h2><p>Ingresa los dos precios y revisa las tasas para calcular tu ahorro.</p>';return}
 let d=Math.round((t-a)*100)/100,max=Math.max(a,t),bar=(l,v)=>'<div class="line"><span>'+l+'</span><b>'+bs(v)+'</b></div><div class="track"><div class="'+(v<=Math.min(a,t)?'win':'')+'" style="width:'+v/max*100+'%"></div></div>';
 const ahorro=Math.abs(d)/r;
 const mensaje=d?'Si pagas en '+(d>0?'efectivo':'bolívares')+', te ahorras <span style="color:#c6fa86;display:inline-block">'+(ahorro<.005?'menos de US$ 0,01':'US$ '+fmt(ahorro))+'</span>':'Te cuesta lo mismo pagar en efectivo o en bolívares';
-out.innerHTML='<h2>'+mensaje+'</h2><div id="gain">'+(d?bs(Math.abs(d))+' · '+fmt(Math.abs(d)/max*100)+' % de ahorro':'Sin diferencia de precio')+'</div><p>'+(d?'Pagar en bolívares equivale a US$ '+fmt(t/r)+' frente a US$ '+fmt(c)+' en efectivo.':'Elige la forma de pago que prefieras.')+'</p><p>Por transferencia pagarías '+bs(t)+'.</p><p class="basis">'+(manual.has('street')?'Tu tasa':'Ejemplo automático')+' · Bs. '+rateText(r)+' por USD</p>';
+out.innerHTML='<h2>'+mensaje+'</h2><div id="gain">'+(d?bs(Math.abs(d))+' · '+fmt(Math.abs(d)/max*100)+' % de ahorro':'Sin diferencia de precio')+'</div><p>'+(d?'Pagar en bolívares equivale a US$ '+fmt(t/r)+' frente a US$ '+fmt(c)+' en efectivo.':'Elige la forma de pago que prefieras.')+'</p><p>Por transferencia pagarías '+bs(t)+'.</p><p class="basis">'+'Tu tasa'+' · Bs. '+rateText(r)+' por USD · Ahorro estimado</p>';
 $('breakdown').hidden=false;$('breakdown').innerHTML='<div class="chart">'+bar('Efectivo en Bs.',a)+bar('Pago en Bs.',t)+'</div><div class="ticket"><small>Tasa de equilibrio</small><strong>'+bs(t/c)+' por dólar</strong><p>Si te pagan más por cada dólar, conviene pagar en bolívares. Si te pagan menos, conviene el efectivo.</p></div>'
 }
 const manual=new Set(),zone='America/Caracas',day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date());
 const rateText=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:4});
-function rememberRate(){
- try{if(manual.has('street')&&num('street'))sessionStorage.setItem('miTasa',$('street').value);else sessionStorage.removeItem('miTasa')}catch{}
-}
-try{let saved=sessionStorage.getItem('miTasa');if(saved){$('street').value=saved;if(num('street'))manual.add('street')}}catch{}
-$('example').onclick=()=>{manual.delete('street');rememberRate();show()};
 let cache={},busy=false,failed=false;
-try{cache=JSON.parse(localStorage.getItem('tasas-ve2'))||{}}catch{}
+try{sessionStorage.removeItem('miTasa')}catch{}
+try{
+ cache=JSON.parse(localStorage.getItem('tasas-ve2'))||{};
+ if('street' in cache){delete cache.street;localStorage.setItem('tasas-ve2',JSON.stringify(cache))}
+}catch{cache={}}
+$('example').onclick=()=>{if(num('usd')){$('street').value=$('usd').value;manual.add('street');show()}};
 function put(k,v,stamp){
 if(Number.isFinite(+v)&&+v>0&&+v<1e9&&stamp)cache[k]={v:+(+v).toFixed(4),stamp}
 }
@@ -180,15 +184,16 @@ function show(){
  if(!manual.has(k))field.value=item?String(item.v).replace('.',','):'';
  let desc=manual.has(k)?'Manual':item?.stamp||'Sin datos';
  if(k==='street'){
- desc=manual.has(k)?'Manual · esta pestaña':item?'Ejemplo · DolarApi · '+item.stamp:'Sin ejemplo · escribe tu tasa';
- $('example').hidden=!manual.has(k)||!item;
- if(item)$('example').textContent='Usar ejemplo automático · Bs. '+rateText(item.v)+' por USD';
+ desc=num('street')?'Manual · elegida por ti':'Ejemplo ficticio · 1100 Bs. por USD';
+ $('example').hidden=false;
  }
  $('note'+k).textContent=desc;
  }
- $('auto').style.display=manual.size?'flex':'none';
+ $('example').disabled=!num('usd');
+ $('example').textContent=manual.has('usd')?'Copiar dólar editado a «Tu tasa»':'Usar dólar BCV en «Tu tasa»';
+ $('auto').style.display=rates.some(k=>k!=='street'&&manual.has(k))?'flex':'none';
  $('refresh').disabled=busy;
- $('stamp').textContent=busy?'Consultando tasas…':failed?'Faltan actualizaciones. Revisa las fechas o escribe tus tasas.':'Actualización cada 5 min · Hora de Venezuela';
+ $('stamp').textContent=paused?'Actualización en pausa hasta que pulses Actualizar o vuelvas a abrir la app.':busy?'Consultando tasas…':failed?'Faltan actualizaciones. Revisa las fechas o escribe tus tasas.':'Actualización cada 5 min · Hora de Venezuela';
  render()
 }
 async function get(url){
@@ -199,31 +204,46 @@ function time(t){
 let d=new Date(t);if(!Number.isFinite(+d))return '';
 return (Date.now()-d>3*3600000?'Revisar · ':'')+d.toLocaleString('es-VE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:zone})
 }
+let paused=false,generation=0;
 async function refresh(){
+ if(paused)return;
+ const current=generation;
  if(!navigator.onLine){show();return}
  if(busy)return;
  busy=true;show();
  let old={...cache};
  await Promise.allSettled([
  get('https://turepo.com/api/tasas').then(data=>{
+ if(current!==generation)return;
  let today=day(),date=data.bcv_fecha_valor;
  let row=date&&date<=today?{...data,fecha:date}:(data.historial||[]).filter(a=>a.fecha<=today&&a.bcv&&a.euro).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
  if(row){let label='BCV · '+row.fecha.split('-').reverse().join('/');put('usd',row.bcv,label);put('eur',row.euro,label)}
  put('usdt',data.binance,time(data.binance_ts));show()
  }),
- get('https://ve.dolarapi.com/v1/dolares/paralelo').then(data=>{put('street',data.promedio,time(data.fechaActualizacion));show()})
  ]);
- failed=rates.some(k=>!manual.has(k)&&cache[k]===old[k]);busy=false;
+ if(current!==generation)return;
+ failed=rates.some(k=>k!=='street'&&!manual.has(k)&&cache[k]===old[k]);busy=false;
  try{localStorage.setItem('tasas-ve2',JSON.stringify(cache))}catch{}
  show()
 }
 for(let k of rates){
  let note=document.createElement('small');note.id='note'+k;note.style.cssText='display:block;font-size:11px;margin-top:4px';$(k).parentElement.after(note)
 }
-document.querySelectorAll('input').forEach(i=>{if(i.type!=='date'){i.inputMode='decimal';i.onfocus=()=>i.select()}i.oninput=()=>{if(i.id==='ci'&&$('cl').value!=='amount')$('cl').value='custom';if(i.id==='amount')return convert();if(i.closest('.tools'))return extras();if(rates.includes(i.id)){manual.add(i.id);if(i.id==='street')rememberRate();show()}else render()}});
+document.querySelectorAll('input').forEach(i=>{if(i.type!=='date'){i.inputMode='decimal';i.onfocus=()=>i.select()}i.oninput=()=>{if(i.id==='ci'&&$('cl').value!=='amount')$('cl').value='custom';if(i.id==='amount')return convert();if(i.closest('.tools'))return extras();if(rates.includes(i.id)){manual.add(i.id);show()}else render()}});
 $('cd').value=day();
-$('refresh').onclick=refresh;
-$('auto').onclick=()=>{manual.clear();rememberRate();show();refresh()};
+$('refresh').onclick=()=>{paused=false;refresh()};
+$('erase').onclick=()=>{
+ if(!confirm('¿Borrar los montos, las tasas guardadas y el tema de esta app?'))return;
+ generation++;paused=true;failed=false;busy=false;cache={};manual.clear();
+ let ok=true;
+ try{for(const key of ['tasas-ve2','sacaTema'])localStorage.removeItem(key);sessionStorage.removeItem('miTasa')}catch{ok=false}
+ document.querySelectorAll('input').forEach(i=>i.value='');
+ document.querySelectorAll('select').forEach(s=>{for(const o of s.options)o.selected=o.defaultSelected;s.selectedIndex=Array.from(s.options).findIndex(o=>o.defaultSelected);if(s.selectedIndex<0)s.selectedIndex=0});
+ $('cd').value=day();$('ci').value='40';$('ciLabel').textContent='Inicial (%)';reverse=false;
+ document.documentElement.classList.remove('dark');syncTheme();show();
+ $('erased').textContent=ok?'Datos borrados. Pulsa Actualizar para descargar las tasas.':'No se pudo comprobar el borrado. Usa los ajustes del navegador.';
+};
+$('auto').onclick=()=>{for(const k of rates)if(k!=='street')manual.delete(k);show();refresh()};
 setInterval(()=>{if(!document.hidden)refresh()},300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 refresh();
