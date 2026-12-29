@@ -46,7 +46,7 @@ main{padding-bottom:42px}#result{background:#00443f}#result h2{line-height:1.22}
 <details id="cashea"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5"/></svg>Simulador de Cashea</summary>
 <p>Usa el precio total y el plan que te ofrece Cashea.</p>
 <div class="pair"><label>Precio en USD<span class="box">$<input id="cp" placeholder="100"></span></label><label>Cuotas<select id="cn"><option value="3">3 · Principal</option><option value="1">1 · Cotidiana</option><option>6</option><option>9</option><option>12</option></select></label></div>
-<label>Inicial según tu nivel<select id="cl"><option value="60">Nivel 1 · 60 %</option><option value="50">Nivel 2 · 50 %</option><option value="40" selected>Niveles 3 a 6 · 40 %</option><option value="custom">Otro porcentaje</option><option value="amount">Monto exacto en USD</option></select></label>
+<label>Inicial de la compra<select id="cl"><option value="60">Nivel 1 · 60 %</option><option value="50">Nivel 2 · 50 %</option><option value="40" selected>Niveles 3 a 6 · 40 %</option><option value="0">Sin inicial · 0 %</option><option value="custom">Otro porcentaje</option><option value="amount">Monto exacto en USD</option></select></label>
 <div class="pair"><label><span id="ciLabel">Inicial (%)</span><span class="box"><input id="ci" value="40"></span></label><label>Fecha de compra<span class="box"><input type="date" id="cd"></span></label></div>
 <p id="cInfo"></p><output class="answer" id="cResult" aria-live="polite"></output>
 <div id="cPlan" hidden><p id="cBalance"></p><table><thead><tr><th>Pago</th><th>Fecha</th><th>USD</th><th>Bs. aprox.</th></tr></thead><tbody id="cRows"></tbody></table><p id="cRate"></p></div>
@@ -104,13 +104,13 @@ function extras(){
  simulate();
 }
 function simulate(){
- const total=Math.round(num('cp')*100),n=Number($('cn').value),v=num('ci'),exact=$('cl').value==='amount';
+ const total=Math.round(num('cp')*100),n=Number($('cn').value),v=/^0+([.,]0+)?$/.test($('ci').value.trim())?0:num('ci'),exact=$('cl').value==='amount';
  const initial=exact?Math.round(v*100):Math.round(total*v/100),balance=total-initial;
  const date=$('cd').valueAsDate,rate=num('usd'),result=$('cResult');
  $('cPlan').hidden=true;
  $('cInfo').textContent=n>3?'Más Cuotas · Solo para productos elegibles. Confirma que te aparezca este plan en Cashea.':'Puedes ajustar la inicial si el comercio te ofrece otro porcentaje.';
  if(!total){result.textContent='Ingresa el precio para calcular la inicial y las cuotas.';return}
- if(!(initial>0&&balance>=n)){result.textContent='Revisa la inicial. Debe quedar al menos un céntimo por cuota.';return}
+ if(!((initial>0||v===0)&&balance>=n)){result.textContent='Revisa la inicial. Debe quedar al menos un céntimo por cuota.';return}
  if(!date){result.textContent='Elige la fecha de compra.';return}
  const base=Math.floor(balance/n),rem=balance%n;
  const cash=c=>'US$ '+fmt(c/100);
